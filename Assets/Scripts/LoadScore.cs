@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 using TMPro;
 
 // Temp test keys, will remove in M2
-public class HighScoreDebug : MonoBehaviour
+public class LoadScore : MonoBehaviour
 {
     [SerializeField] int testScore = 420;
     [SerializeField] TMP_Text bestLabel;  
@@ -18,14 +18,14 @@ public class HighScoreDebug : MonoBehaviour
         var kb = Keyboard.current;
         if (kb == null) return;
 
-        if (kb.hKey.wasPressedThisFrame)
+        if (kb.kKey.wasPressedThisFrame)
         {
             HighScore.Save(testScore);
             Debug.Log("Saved test score: " + testScore);
             RefreshLabel();
         }
 
-        if (kb.jKey.wasPressedThisFrame)
+        if (kb.lKey.wasPressedThisFrame)
             Debug.Log("Loaded best score: " + HighScore.Load());
     }
 

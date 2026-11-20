@@ -6,6 +6,9 @@ TagManager:
   tags:
   - Present
   - Coal
+  - GoldenPresent
+  - CandyCane
+  - Snowball
   layers:
   - Default
   - TransparentFX

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 353189465701544388}
   - component: {fileID: 7776400769661510893}
   - component: {fileID: 3518501117829902096}
-  - component: {fileID: -5356246976445633861}
+  - component: {fileID: 5525581062468871614}
   m_Layer: 0
   m_Name: Coal
   m_TagString: Coal
@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallingObjects
   fallSpeed: 4
---- !u!58 &-5356246976445633861
+--- !u!58 &5525581062468871614
 CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

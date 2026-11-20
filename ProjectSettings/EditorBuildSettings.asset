@@ -8,8 +8,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/StartScreen.unity
     guid: a8e463e19db4c44428d54e9d9d7e4c87
-  - enabled: 1
+  - enabled: 0
     path: Assets/DroppingObjectsScene.unity
     guid: 2addbe4f73f23d34884cfeeb1906cba3
+  - enabled: 1
+    path: Assets/og.unity
+    guid: 61883dca435234f49816e6890109d07e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

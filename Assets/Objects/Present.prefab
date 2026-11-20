@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5438242760495847256}
   - component: {fileID: 1985981575037302255}
   - component: {fileID: 7620568391635543012}
-  - component: {fileID: 2243332872379338484}
+  - component: {fileID: -8771540520406627987}
   m_Layer: 0
   m_Name: Present
   m_TagString: Present
@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallingObjects
   fallSpeed: 4
---- !u!61 &2243332872379338484
+--- !u!61 &-8771540520406627987
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -137,7 +137,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0

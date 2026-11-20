@@ -2,7 +2,34 @@ using UnityEngine;
 
 using UnityEngine.InputSystem;
 
+void Start()
+{
+    if (GameManager.Instance != null)
+    {
+        GameManager.Instance.PowerUpStarted += OnPowerUpStarted;
+        GameManager.Instance.PowerUpEnded += OnPowerUpEnded;
+    }
+}
 
+void OnPowerUpStarted(PowerUpType type)
+{
+    if (type == PowerUpType.SleighRush)
+        speedMultiplier = 2f;
+}
+
+void OnPowerUpEnded()
+{
+    speedMultiplier = 1f;
+}
+
+void OnDestroy()
+{
+    if (GameManager.Instance != null)
+    {
+        GameManager.Instance.PowerUpStarted -= OnPowerUpStarted;
+        GameManager.Instance.PowerUpEnded -= OnPowerUpEnded;
+    }
+}
 
 // US-2: move the sleigh with the keyboard. US-3: keep it on screen. 
 
@@ -11,7 +38,7 @@ public class SleighController : MonoBehaviour
 {
 
     [SerializeField] float speed = 6f;   // can be changed in the Inspector 
-
+    float speedMultiplier = 1f;
 
 
     void Update()
@@ -38,7 +65,7 @@ public class SleighController : MonoBehaviour
 
         // Time.deltaTime = same speed at any frame rate (TC-08) 
 
-        Vector3 next = transform.position + (Vector3)(input * speed * Time.deltaTime);
+        Vector3 next = transform.position + (Vector3)(input * speed * speedMultiplier * Time.deltaTime);
 
         transform.position = ClampToScreen(next);
 
@@ -95,3 +122,4 @@ public class SleighController : MonoBehaviour
     }
 
 }
+

@@ -393,6 +393,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 69836430}
   m_CullTransparentMesh: 1
+--- !u!1 &507156359
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 507156361}
+  - component: {fileID: 507156360}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &507156360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 507156359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9fd5eaaad2686d459f494940aa48b76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  presentPoints: 10
+  goldenPoints: 25
+  streakLength: 5
+  streakBonus: 20
+  levelBonus: 50
+  presentsPerLevel: 10
+  maxLives: 3
+  sleighRushSeconds: 5
+  presentFrenzySeconds: 8
+  levels:
+  - fallSpeed: 3
+    spawnInterval: 1.2
+    coalChance: 0.2
+    goldenChance: 0
+  - fallSpeed: 3.5
+    spawnInterval: 1
+    coalChance: 0.25
+    goldenChance: 0.05
+  - fallSpeed: 4
+    spawnInterval: 0.9
+    coalChance: 0.3
+    goldenChance: 0.05
+  - fallSpeed: 4.5
+    spawnInterval: 0.8
+    coalChance: 0.35
+    goldenChance: 0.07
+  fallSpeedStep: 0.3
+  spawnIntervalStep: 0.05
+  minSpawnInterval: 0.5
+  coalChanceStep: 0.02
+  maxCoalChance: 0.45
+--- !u!4 &507156361
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 507156359}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1280, y: -720, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1954005395}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &832171310
 GameObject:
   m_ObjectHideFlags: 0
@@ -407,7 +482,6 @@ GameObject:
   - component: {fileID: 832171314}
   - component: {fileID: 832171317}
   - component: {fileID: 832171316}
-  - component: {fileID: 832171315}
   - component: {fileID: 832171318}
   m_Layer: 0
   m_Name: Sleigh
@@ -520,20 +594,6 @@ MonoBehaviour:
   baudRate: 9600
   sleigh: {fileID: 0}
   invertY: 0
---- !u!114 &832171315
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 832171310}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd70827c3dd6843bc9385a715e12cc72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PresentCatch
-  pointsPerPresent: 10
-  scoreText: {fileID: 33133321}
 --- !u!50 &832171316
 Rigidbody2D:
   serializedVersion: 5
@@ -606,13 +666,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 832171310}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 599575538a7e747d09eb51d58d34ae64, type: 3}
+  m_Script: {fileID: 11500000, guid: b052065d49eb046f7b5bfbc9c62f6047, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SleighLives
-  startingLives: 3
-  livesText: {fileID: 1300277995}
-  warningText: {fileID: 1639306458}
-  gameOverText: {fileID: 1383575258}
+  m_EditorClassIdentifier: Assembly-CSharp::SleighCollision
 --- !u!1 &1116278131
 GameObject:
   m_ObjectHideFlags: 0
@@ -1173,6 +1229,7 @@ GameObject:
   - component: {fileID: 1954005394}
   - component: {fileID: 1954005393}
   - component: {fileID: 1954005392}
+  - component: {fileID: 1954005396}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1261,6 +1318,7 @@ RectTransform:
   - {fileID: 1300277994}
   - {fileID: 1639306457}
   - {fileID: 1383575257}
+  - {fileID: 507156361}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1268,6 +1326,23 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1954005396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1954005391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa3823db8b2ae476a8ff9be3908980b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameHUD
+  scoreText: {fileID: 33133321}
+  livesText: {fileID: 1300277995}
+  levelText: {fileID: 0}
+  progressText: {fileID: 0}
+  warningText: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

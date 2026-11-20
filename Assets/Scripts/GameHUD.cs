@@ -2,6 +2,7 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
+using UnityEngine.UI;
 
 public class GameHUD : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class GameHUD : MonoBehaviour
     [SerializeField] TMP_Text levelText;
     [SerializeField] TMP_Text progressText;
     [SerializeField] TMP_Text warningText;
+    [SerializeField] Image progressFill;
 
     GameManager gm;
     Coroutine warningCoroutine;
@@ -52,6 +54,11 @@ public class GameHUD : MonoBehaviour
         if (progressText != null)
             progressText.text =
                 "Presents: " + gm.Progress + "/" + gm.PresentsPerLevel;
+        if (progressFill != null)
+        {
+            progressFill.fillAmount =
+                (float)gm.Progress / gm.PresentsPerLevel;
+        }
     }
 
     void ShowLastLifeWarning()

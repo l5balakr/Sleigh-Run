@@ -21,8 +21,13 @@ public class SleighCollision : MonoBehaviour
         switch (other.tag)
         {
             case "Present":
-                Debug.Log("Present caught!");
                 gm.PresentCaught();
+
+                Debug.Log(
+                    "Score: " + gm.Score +
+                    " | Progress: " + gm.Progress +
+                    " | Level: " + gm.Level
+                );
                 break;
 
             case "Coal":

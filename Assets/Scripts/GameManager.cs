@@ -1,10 +1,8 @@
 using System;
 using UnityEngine;
 
-// The two power-ups a golden present can give.
-public enum PowerUpType { None, SleighRush, PresentFrenzy }
+public enum PowerUpType { None, SleighRush, DoublePoints, PresentFrenzy }
 
-// One row of the level table (shown in the Inspector).
 [Serializable]
 public class LevelSettings
 {
@@ -24,9 +22,6 @@ public class LevelSettings
     }
 }
 
-// US-14 (score + streak), US-15 (levels), US-18 (game over + best score).
-// Person A's sleigh calls PresentCaught, GoldenPresentCaught, CoalHit,
-// CandyCaneCaught and SnowballHit.
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
@@ -44,6 +39,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Power-ups (seconds)")]
     [SerializeField] float sleighRushSeconds = 5f;
+    [SerializeField] float doublePointsSeconds = 8f;
     [SerializeField] float presentFrenzySeconds = 8f;
 
     [Header("Level table: element 0 = level 1")]
@@ -77,17 +73,17 @@ public class GameManager : MonoBehaviour
     public float PowerUpTimeLeft { get; private set; }
     public float PowerUpDuration { get; private set; }
     public LevelSettings CurrentSettings { get; private set; }
-    public int ScoreMultiplier => ActivePowerUp == PowerUpType.PresentFrenzy ? 2 : 1;
+    public int ScoreMultiplier => ActivePowerUp == PowerUpType.DoublePoints ? 2 : 1;
 
-    public event Action Changed;                       // refresh the HUD
-    public event Action<int> LevelUp;                  // new level number
-    public event Action GoldenCaught;                  // opens the shout window
-    public event Action StreakBonus;                   // every 5 in a row
-    public event Action LastLife;                      // lives dropped to 1
-    public event Action SnowballHitSleigh;             // Person A freezes the sleigh
-    public event Action<PowerUpType> PowerUpStarted;   // Person A: Sleigh Rush
+    public event Action Changed;                       
+    public event Action<int> LevelUp;                  
+    public event Action GoldenCaught;                  
+    public event Action StreakBonus;                   
+    public event Action LastLife;                      
+    public event Action SnowballHitSleigh;             
+    public event Action<PowerUpType> PowerUpStarted;   
     public event Action PowerUpEnded;
-    public event Action RoundOver;                     // game over screen
+    public event Action RoundOver;                     
 
     void Awake()
     {
@@ -125,8 +121,6 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         Changed?.Invoke();
     }
-
-    // ---------- Called by Person A's sleigh ----------
 
     public void PresentCaught()
     {
@@ -168,20 +162,18 @@ public class GameManager : MonoBehaviour
         SnowballHitSleigh?.Invoke();
     }
 
-    // ---------- Called by ShoutWindow ----------
-
     public void StartPowerUp(PowerUpType type)
     {
         if (!IsPlaying || ActivePowerUp != PowerUpType.None || type == PowerUpType.None) return;
 
         ActivePowerUp = type;
-        PowerUpDuration = type == PowerUpType.SleighRush ? sleighRushSeconds : presentFrenzySeconds;
+        PowerUpDuration = type == PowerUpType.SleighRush ? sleighRushSeconds
+                : type == PowerUpType.DoublePoints ? doublePointsSeconds
+                : presentFrenzySeconds;
         PowerUpTimeLeft = PowerUpDuration;
         PowerUpStarted?.Invoke(type);
         Changed?.Invoke();
     }
-
-    // ---------- Game over ----------
 
     public void EndRound()
     {
@@ -195,11 +187,9 @@ public class GameManager : MonoBehaviour
             IsNewBest = true;
         }
 
-        Time.timeScale = 0f;   // freezes falling objects and the sleigh
+        Time.timeScale = 0f;   
         RoundOver?.Invoke();
     }
-
-    // ---------- Test helper (key N) ----------
 
     public void SkipLevel()
     {
@@ -208,7 +198,6 @@ public class GameManager : MonoBehaviour
         Changed?.Invoke();
     }
 
-    // ---------- Internal ----------
 
     void CountCatch()
     {
@@ -250,7 +239,6 @@ public class GameManager : MonoBehaviour
         int extra = level - levels.Length;
         if (extra <= 0) return row;
 
-        // Past the table: keep getting harder, with limits.
         return new LevelSettings(
             row.fallSpeed + fallSpeedStep * extra,
             Mathf.Max(minSpawnInterval, row.spawnInterval - spawnIntervalStep * extra),

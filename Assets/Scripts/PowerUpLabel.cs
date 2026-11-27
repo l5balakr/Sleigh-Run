@@ -21,7 +21,9 @@ public class PowerUpLabel : MonoBehaviour
         if (label.gameObject.activeSelf != active) label.gameObject.SetActive(active);
         if (!active) return;
 
-        string name = gm.ActivePowerUp == PowerUpType.DoublePoints ? "DOUBLE POINTS!" : "PRESENT FRENZY!";
+        string name = gm.ActivePowerUp == PowerUpType.DoublePoints ? "DOUBLE POINTS!"
+            : gm.ActivePowerUp == PowerUpType.SleighRush ? "SLEIGH RUSH!"
+            : "PRESENT FRENZY!";
         label.text = name + "  " + Mathf.CeilToInt(gm.PowerUpTimeLeft);
     }
 }

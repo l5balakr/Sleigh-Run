@@ -66,7 +66,8 @@ public class ShoutWindow : MonoBehaviour
 
         if (shoutHeard)
         {
-           PowerUpType type = Random.value < 0.5f ? PowerUpType.DoublePoints : PowerUpType.PresentFrenzy;
+            PowerUpType[] options = { PowerUpType.SleighRush, PowerUpType.DoublePoints, PowerUpType.PresentFrenzy };
+            PowerUpType type = options[Random.Range(0, options.Length)];
             Close();
             gm.StartPowerUp(type);
             return;

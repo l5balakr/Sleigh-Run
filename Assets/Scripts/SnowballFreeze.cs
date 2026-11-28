@@ -6,6 +6,9 @@ public class SnowballFreeze : MonoBehaviour
     [SerializeField] float freezeSeconds = 1f;
     [SerializeField] MonoBehaviour[] movementScripts;            // drag in: Hardware Sleigh Input, Sleigh Controller
     [SerializeField] Color frozenColor = new Color(0.6f, 0.85f, 1f);
+    // new snowfreeze png addition
+    [SerializeField] private Sprite normalSprite;
+    [SerializeField] private Sprite frozenSprite;
 
     GameManager gm;
     SpriteRenderer sr;
@@ -20,7 +23,8 @@ public class SnowballFreeze : MonoBehaviour
 
         sr = GetComponent<SpriteRenderer>();
         rb = GetComponent<Rigidbody2D>();
-        if (sr != null) normalColor = sr.color;
+        if (sr != null && normalSprite == null)
+            normalSprite = sr.sprite;
     }
 
     void OnDestroy()
@@ -38,12 +42,21 @@ public class SnowballFreeze : MonoBehaviour
     {
         SetMovement(false);
         if (rb != null) rb.linearVelocity = Vector2.zero;
-        if (sr != null) sr.color = frozenColor;
+        if (sr != null && frozenSprite != null)
+        {
+            sr.sprite = frozenSprite;
+            sr.color = Color.white;
+        }
 
         yield return new WaitForSeconds(freezeSeconds);
 
         SetMovement(true);
-        if (sr != null) sr.color = normalColor;
+         // NEW: Restore normal sprite
+        if (sr != null && normalSprite != null)
+        {
+            sr.sprite = normalSprite;
+            sr.color = Color.white;
+        }
         running = null;
     }
 

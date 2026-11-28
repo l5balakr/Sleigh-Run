@@ -1,2 +1,13 @@
 fileFormatVersion: 2
 guid: 346879b09f43a634d953a34966c0c2de
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - normalSprite: {fileID: 5125922056020903632, guid: 9647b2394f1e14fb6bd4774ab350dd74, type: 3}
+  - frozenSprite: {fileID: -1474369007366168283, guid: 678ae6722b81a4df1b4b021c3acd4b0d, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

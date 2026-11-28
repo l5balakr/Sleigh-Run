@@ -37,7 +37,7 @@ public class HeaderBar : MonoBehaviour
 
     void Refresh()
     {
-        if (scoreText != null) scoreText.text = "Score: " + gm.Score.ToString("0000");
+        if (scoreText != null) scoreText.text = gm.Score.ToString("0000");
         if (levelText != null) levelText.text = "Level " + gm.Level;
         if (progressText != null) progressText.text = gm.Progress + " / " + gm.PresentsPerLevel;
         if (progressFill != null) progressFill.fillAmount = (float)gm.Progress / gm.PresentsPerLevel;

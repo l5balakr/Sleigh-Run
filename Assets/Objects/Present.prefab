@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1985981575037302255}
   - component: {fileID: 7620568391635543012}
   - component: {fileID: -8771540520406627987}
+  - component: {fileID: -8782662665432035835}
   m_Layer: 0
   m_Name: Present
   m_TagString: Present
@@ -84,7 +85,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.4980392, g: 1, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -153,3 +154,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &-8782662665432035835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4819854866928118380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9391386a2e7b440cbc1f11505c67568, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PresentVisuals
+  presentSprites:
+  - {fileID: 21300000, guid: 0e236bec7f811451194564fc6e9c53a0, type: 3}
+  - {fileID: 21300000, guid: a398a50b6b99d4e00979275e09f4ad46, type: 3}
+  - {fileID: 21300000, guid: 8aa3358d122e847688ac80035a7b3994, type: 3}

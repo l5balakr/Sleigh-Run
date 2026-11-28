@@ -1541,7 +1541,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fc67699e562eb14fb2690f3c8f31212, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartScreen
-  gameScene: DroppingObjectsScene
+  gameScene: og
   bestText: {fileID: 1616378902}
   howToPlayPanel: {fileID: 1838651682}
   startButton: {fileID: 270047481}

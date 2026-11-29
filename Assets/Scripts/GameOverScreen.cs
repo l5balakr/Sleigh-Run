@@ -17,7 +17,6 @@ public class GameOverScreen : MonoBehaviour
     [SerializeField] float delaySeconds = 1f;
     [SerializeField] string mainMenuScene = "StartMenu";
 
-    // NEW: Leaderboard text
     [Header("Leaderboard")]
     [SerializeField] TMP_Text firstPlaceText;
     [SerializeField] TMP_Text secondPlaceText;

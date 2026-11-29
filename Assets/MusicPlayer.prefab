@@ -143,5 +143,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicPlayer
   volume: 0.5
-  pitchPerLevel: 0.03
+  pitchPerLevel: 0
   maxPitch: 1.25

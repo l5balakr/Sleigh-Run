@@ -5,13 +5,13 @@ A Christmas catch game made in Unity with an Arduino controller.
 ## Sources
 
 - Fonts: Fredoka and Inter (Google Fonts)
-- Music: Christmas by Tunetank | Royalty-free Music 
+- Music: Christmas by Tunetank (https://pixabay.com/music/christmas-christmas-347469/)
 - Sound effects:
-  - Coal: Loud Thud by freesound_community | Royalty-free Sound Effects
-  - Present: Bell Ring by DRAGON-STUDIO | Royalty-free Sound Effects
-  - Golden Present: Sound Effect: Twinkle/Sparkle by ShidenBeatsMusic | Royalty-free Sound Effects
-  - Candy Cane: Bell Sound Effect by SoundReality | Royalty-free Sound Effects
-  - Snowball: Snowball Hit 01 by Alex_Jauk | Royalty-free Sound Effects - Pixabay
+  - Coal: Loud Thud by freesound_community (https://pixabay.com/sound-effects/film-special-effects-loud-thud-45719/)
+  - Present: Bell Ring by DRAGON-STUDIO (https://pixabay.com/sound-effects/film-special-effects-bell-ring-390294/)
+  - Golden Present: Sound Effect: Twinkle/Sparkle by ShidenBeatsMusic (https://pixabay.com/sound-effects/film-special-effects-sound-effect-twinklesparkle-115095/)
+  - Candy Cane: Bell Sound Effect by SoundReality (https://pixabay.com/sound-effects/film-special-effects-bell-sound-effect-613873/)
+  - Snowball: Snowball Hit 01 by Alex_Jauk (https://pixabay.com/sound-effects/film-special-effects-snowball-hit-01-279699/)
 - Images: Claude AI
 
 ## AI usage

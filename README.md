@@ -2,6 +2,9 @@
 
 A Christmas catch game made in Unity with an Arduino controller. 
 
+## Notes
+- Backup keys were kept from initial implementation when we didn't have the hardware component when developping the software. Left/right arrow keys on the meyboard work to move the character in case there are any issues with the hardware, and the spacebar works in place of the sound sensor to activate the power-ups when a golden present is caught.
+
 ## Sources
 
 - Fonts: Fredoka and Inter (Google Fonts)

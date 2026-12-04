@@ -1,4 +1,4 @@
-//GameHUD.cs
+
 using UnityEngine;
 using TMPro;
 using System.Collections;
@@ -27,13 +27,10 @@ public class GameHUD : MonoBehaviour
             return;
         }
 
-        // Listen for changes in score, lives, and level.
         gm.Changed += UpdateHUD;
 
-        // Listen for the last-life warning.
         gm.LastLife += ShowLastLifeWarning;
 
-        // Display the initial values.
         UpdateHUD();
 
         if (warningText != null)

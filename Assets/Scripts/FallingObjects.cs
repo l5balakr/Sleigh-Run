@@ -1,9 +1,8 @@
 using UnityEngine;
-//Falling presents and coal
 
 public class FallingObjects : MonoBehaviour
 {
-    [HideInInspector] public float fallSpeed = 4f;   // set by the spawner
+    [HideInInspector] public float fallSpeed = 4f;   
     float halfHeight;
 
     void Start()

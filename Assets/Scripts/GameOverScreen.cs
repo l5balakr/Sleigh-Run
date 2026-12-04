@@ -22,7 +22,6 @@ public class GameOverScreen : MonoBehaviour
     [SerializeField] TMP_Text secondPlaceText;
     [SerializeField] TMP_Text thirdPlaceText;
 
-    // NEW: Hide gameplay UI
     [Header("Gameplay HUD")]
     [SerializeField] GameObject[] gameplayHUD;
 

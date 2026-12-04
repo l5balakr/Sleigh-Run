@@ -2782,7 +2782,6 @@ GameObject:
   - component: {fileID: 832171312}
   - component: {fileID: 832171311}
   - component: {fileID: 832171313}
-  - component: {fileID: 832171314}
   - component: {fileID: 832171316}
   - component: {fileID: 832171318}
   - component: {fileID: 832171319}
@@ -2884,22 +2883,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SleighController
   speed: 6
---- !u!114 &832171314
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 832171310}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c179a167491e0af488eb9769a649f31f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JoystickSerial
-  portName: COM3
-  baudRate: 9600
-  sleigh: {fileID: 0}
-  invertY: 0
 --- !u!50 &832171316
 Rigidbody2D:
   serializedVersion: 5

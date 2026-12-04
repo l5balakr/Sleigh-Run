@@ -1,8 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// TEMPORARY test keys so Person B can test before Person A's catching is done.
-// Remove this component before the demo.
+// TEMPORARY test keys
 //   P = catch a present      G = catch a golden present
 //   C = hit by coal          V = catch a candy cane
 //   N = jump to next level   X = end the round (game over)

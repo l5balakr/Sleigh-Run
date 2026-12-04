@@ -1,0 +1,137 @@
+const int joyXPin = A0;
+const int joyBtnPin = 2;
+const int trigPin = 9; 
+const int echoPin = 10;  
+const int soundPin = A2;
+
+
+const float handBottomCm = 5.0;
+const float handTopCm = 35.0;
+const float ySmoothing = 0.4;
+
+const unsigned long shoutWindowMs = 1000;
+const int shoutThreshold = 300;
+const int framesWindow = 6;
+const int framesRequired = 5;
+const unsigned long boostHoldMs = 300;
+
+const bool TEST_MODE = false;
+const bool ALWAYS_LISTEN = false;
+
+float yPos = 50.0;
+bool haveHand = false;
+
+bool recentLoud[framesWindow];
+int recentIdx = 0;
+
+bool windowActive = false;
+unsigned long windowStartMs = 0;
+bool boostActive = false;
+unsigned long boostStartMs = 0;
+
+void clearLoudHistory() {
+  for (int i = 0; i < framesWindow; i++) recentLoud[i] = false;
+}
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(joyBtnPin, INPUT_PULLUP);
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  clearLoudHistory();
+}
+
+void loop() {
+
+  while (Serial.available() > 0) {
+    char c = Serial.read();
+    if (c == 'W' || c == 'w') {
+      windowActive = true;
+      windowStartMs = millis();
+      boostActive = false;
+      clearLoudHistory();
+    }
+  }
+
+  int xVal = analogRead(joyXPin);
+
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  long duration = pulseIn(echoPin, HIGH, 6000);
+  if (duration > 0) {
+    float distanceCm = duration * 0.0343 / 2.0;
+    if (distanceCm >= handBottomCm && distanceCm <= handTopCm) {
+      float target = (distanceCm - handBottomCm) * 100.0 / (handTopCm - handBottomCm);
+      if (!haveHand) {
+        yPos = target;
+        haveHand = true;
+      } else {
+        yPos += ySmoothing * (target - yPos);
+      }
+    }
+  }
+  int yVal = (int)(yPos + 0.5);
+
+  unsigned long startMillis = millis();
+  int signalMax = 0;
+  int signalMin = 1023;
+
+  while (millis() - startMillis < 20) {
+    int sample = analogRead(soundPin);
+    if (sample > signalMax) signalMax = sample;
+    if (sample < signalMin) signalMin = sample;
+  }
+  int soundVolume = signalMax - signalMin;
+
+  recentLoud[recentIdx] = (soundVolume > shoutThreshold);
+  recentIdx = (recentIdx + 1) % framesWindow;
+  int loudFrames = 0;
+  for (int i = 0; i < framesWindow; i++) {
+    if (recentLoud[i]) loudFrames++;
+  }
+
+  unsigned long now = millis();
+  if (windowActive && (now - windowStartMs >= shoutWindowMs)) {
+    windowActive = false;
+  }
+
+  bool listening = ALWAYS_LISTEN || windowActive;
+  if (listening && loudFrames >= framesRequired) {
+    boostActive = true;
+    boostStartMs = now;
+    windowActive = false;
+    clearLoudHistory();
+  }
+
+  if (boostActive && (now - boostStartMs >= boostHoldMs)) {
+    boostActive = false;
+  }
+  int isBoosting = boostActive ? 1 : 0;
+
+  if (TEST_MODE) {
+    Serial.print("x:");
+    Serial.print(xVal);
+    Serial.print(",y:");
+    Serial.print(yVal);
+    Serial.print(",vol:");
+    Serial.print(soundVolume);
+    Serial.print(",thr:");
+    Serial.print(shoutThreshold);
+    Serial.print(",loudFrames:");
+    Serial.print(loudFrames);
+    Serial.print(",window:");
+    Serial.print(windowActive ? 1 : 0);
+    Serial.print(",boost:");
+    Serial.println(isBoosting);
+  } else {
+    Serial.print(xVal);
+    Serial.print(",");
+    Serial.print(yVal);
+    Serial.print(",");
+    Serial.println(isBoosting);
+  }
+}
